@@ -884,10 +884,10 @@ export const questions: Question[] = [
     "promptJa": "時",
     "answer": "とき",
     "accept": [
-      "とき",
       "とき/じ",
       "とき",
-      "とき/じ"
+      "とき/じ",
+      "とき"
     ],
     "explanation": "Reading: とき / じ"
   },
@@ -978,10 +978,10 @@ export const questions: Question[] = [
     "promptJa": "年",
     "answer": "とし",
     "accept": [
-      "とし/ねん",
       "とし",
       "とし/ねん",
-      "とし"
+      "とし",
+      "とし/ねん"
     ],
     "explanation": "Reading: とし / ねん"
   },
