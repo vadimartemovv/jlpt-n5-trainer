@@ -15,7 +15,7 @@ export const questions: Question[] = [
       "goodbye"
     ],
     "answer": "hello (daytime)",
-    "explanation": "こんにちは（こんにちは）= hello (daytime)"
+    "explanation": "こんにちは = hello (daytime)"
   },
   {
     "id": "q-vocab-vocab-greetings-0-type",
@@ -45,7 +45,7 @@ export const questions: Question[] = [
       "good morning (polite)"
     ],
     "answer": "good morning (polite)",
-    "explanation": "おはようございます（おはようございます）= good morning (polite)"
+    "explanation": "おはようございます = good morning (polite)"
   },
   {
     "id": "q-vocab-vocab-greetings-2-mc",
@@ -61,7 +61,7 @@ export const questions: Question[] = [
       "goodbye"
     ],
     "answer": "good evening",
-    "explanation": "こんばんは（こんばんは）= good evening"
+    "explanation": "こんばんは = good evening"
   },
   {
     "id": "q-vocab-vocab-greetings-2-type",
@@ -91,7 +91,7 @@ export const questions: Question[] = [
       "excuse me / sorry"
     ],
     "answer": "goodbye",
-    "explanation": "さようなら（さようなら）= goodbye"
+    "explanation": "さようなら = goodbye"
   },
   {
     "id": "q-vocab-vocab-greetings-4-mc",
@@ -107,7 +107,7 @@ export const questions: Question[] = [
       "yes"
     ],
     "answer": "thank you",
-    "explanation": "ありがとう（ありがとう）= thank you"
+    "explanation": "ありがとう = thank you"
   },
   {
     "id": "q-vocab-vocab-greetings-4-type",
@@ -137,7 +137,7 @@ export const questions: Question[] = [
       "excuse me / sorry"
     ],
     "answer": "excuse me / sorry",
-    "explanation": "すみません（すみません）= excuse me / sorry"
+    "explanation": "すみません = excuse me / sorry"
   },
   {
     "id": "q-vocab-vocab-greetings-6-mc",
@@ -183,7 +183,7 @@ export const questions: Question[] = [
       "goodbye"
     ],
     "answer": "yes",
-    "explanation": "はい（はい）= yes"
+    "explanation": "はい = yes"
   },
   {
     "id": "q-vocab-vocab-greetings-8-mc",
@@ -199,7 +199,7 @@ export const questions: Question[] = [
       "excuse me / sorry"
     ],
     "answer": "no",
-    "explanation": "いいえ（いいえ）= no"
+    "explanation": "いいえ = no"
   },
   {
     "id": "q-vocab-vocab-greetings-8-type",
@@ -229,7 +229,7 @@ export const questions: Question[] = [
       "nice to meet you"
     ],
     "answer": "nice to meet you",
-    "explanation": "はじめまして（はじめまして）= nice to meet you"
+    "explanation": "はじめまして = nice to meet you"
   },
   {
     "id": "q-vocab-vocab-greetings-10-mc",
@@ -245,7 +245,7 @@ export const questions: Question[] = [
       "hello (daytime)"
     ],
     "answer": "please / go ahead",
-    "explanation": "どうぞ（どうぞ）= please / go ahead"
+    "explanation": "どうぞ = please / go ahead"
   },
   {
     "id": "q-vocab-vocab-greetings-10-type",
@@ -275,7 +275,7 @@ export const questions: Question[] = [
       "good evening"
     ],
     "answer": "thanks before a meal",
-    "explanation": "いただきます（いただきます）= thanks before a meal"
+    "explanation": "いただきます = thanks before a meal"
   },
   {
     "id": "q-vocab-vocab-greetings-12-mc",
@@ -291,7 +291,7 @@ export const questions: Question[] = [
       "thank you"
     ],
     "answer": "thanks after a meal",
-    "explanation": "ごちそうさま（ごちそうさま）= thanks after a meal"
+    "explanation": "ごちそうさま = thanks after a meal"
   },
   {
     "id": "q-vocab-vocab-greetings-12-type",
@@ -321,7 +321,7 @@ export const questions: Question[] = [
       "good night"
     ],
     "answer": "good night",
-    "explanation": "おやすみなさい（おやすみなさい）= good night"
+    "explanation": "おやすみなさい = good night"
   },
   {
     "id": "q-vocab-vocab-greetings-14-mc",
@@ -337,7 +337,7 @@ export const questions: Question[] = [
       "thank you"
     ],
     "answer": "I understand",
-    "explanation": "わかりました（わかりました）= I understand"
+    "explanation": "わかりました = I understand"
   },
   {
     "id": "q-vocab-vocab-greetings-14-type",
@@ -413,7 +413,7 @@ export const questions: Question[] = [
       "good evening"
     ],
     "answer": "you",
-    "explanation": "あなた（あなた）= you"
+    "explanation": "あなた = you"
   },
   {
     "id": "q-vocab-vocab-people-2-type",
@@ -884,10 +884,10 @@ export const questions: Question[] = [
     "promptJa": "時",
     "answer": "とき",
     "accept": [
-      "とき/じ",
       "とき",
       "とき/じ",
-      "とき"
+      "とき",
+      "とき/じ"
     ],
     "explanation": "Reading: とき / じ"
   },
@@ -1461,7 +1461,7 @@ export const questions: Question[] = [
       "good morning (polite)"
     ],
     "answer": "here",
-    "explanation": "ここ（ここ）= here"
+    "explanation": "ここ = here"
   },
   {
     "id": "q-vocab-vocab-food-0-mc",
@@ -1507,7 +1507,7 @@ export const questions: Question[] = [
       "bread"
     ],
     "answer": "bread",
-    "explanation": "パン（パン）= bread"
+    "explanation": "パン = bread"
   },
   {
     "id": "q-vocab-vocab-food-2-mc",
@@ -1569,7 +1569,7 @@ export const questions: Question[] = [
       "please (request)"
     ],
     "answer": "coffee",
-    "explanation": "コーヒー（コーヒー）= coffee"
+    "explanation": "コーヒー = coffee"
   },
   {
     "id": "q-vocab-vocab-food-4-type",
@@ -1707,7 +1707,7 @@ export const questions: Question[] = [
       "hello (daytime)"
     ],
     "answer": "apple",
-    "explanation": "りんご（りんご）= apple"
+    "explanation": "りんご = apple"
   },
   {
     "id": "q-vocab-vocab-food-10-type",
@@ -1829,7 +1829,7 @@ export const questions: Question[] = [
       "good morning (polite)"
     ],
     "answer": "delicious",
-    "explanation": "おいしい（おいしい）= delicious"
+    "explanation": "おいしい = delicious"
   },
   {
     "id": "q-vocab-vocab-daily-0-mc",
@@ -2105,7 +2105,7 @@ export const questions: Question[] = [
       "good evening"
     ],
     "answer": "to do",
-    "explanation": "する（する）= to do"
+    "explanation": "する = to do"
   },
   {
     "id": "q-vocab-vocab-daily-12-mc",
@@ -2351,7 +2351,7 @@ export const questions: Question[] = [
       "good morning (polite)"
     ],
     "answer": "good",
-    "explanation": "いい（いい）= good"
+    "explanation": "いい = good"
   },
   {
     "id": "q-vocab-vocab-adjectives-6-type",
@@ -2565,7 +2565,7 @@ export const questions: Question[] = [
       "good morning (polite)"
     ],
     "answer": "pretty / clean",
-    "explanation": "きれい（きれい）= pretty / clean"
+    "explanation": "きれい = pretty / clean"
   },
   {
     "id": "q-vocab-vocab-numbers-0-mc",
@@ -2983,7 +2983,7 @@ export const questions: Question[] = [
       "notebook"
     ],
     "answer": "notebook",
-    "explanation": "ノート（ノート）= notebook"
+    "explanation": "ノート = notebook"
   },
   {
     "id": "q-vocab-vocab-school-2-mc",
@@ -3029,7 +3029,7 @@ export const questions: Question[] = [
       "thank you"
     ],
     "answer": "pen",
-    "explanation": "ペン（ペン）= pen"
+    "explanation": "ペン = pen"
   },
   {
     "id": "q-vocab-vocab-school-4-mc",
@@ -3719,7 +3719,7 @@ export const questions: Question[] = [
       "bus"
     ],
     "answer": "bus",
-    "explanation": "バス（バス）= bus"
+    "explanation": "バス = bus"
   },
   {
     "id": "q-vocab-vocab-transport-2-mc",

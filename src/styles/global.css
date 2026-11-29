@@ -25,6 +25,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
 }
 
 body {
@@ -287,6 +288,11 @@ p {
 
 .section {
   padding: 2.5rem 0 3.5rem;
+}
+
+.section-head,
+.question-shell {
+  scroll-margin-top: 5.5rem;
 }
 
 .section-head {

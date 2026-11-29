@@ -1409,7 +1409,11 @@ def main() -> None:
         "promptJa": word,
         "options": opts2,
         "answer": meaning,
-        "explanation": f"{word}（{reading}）= {meaning}",
+        "explanation": (
+          f"{word} = {meaning}"
+          if word.replace(" ", "") == reading.split("/")[0].strip().replace(" ", "")
+          else f"{word}（{reading}）= {meaning}"
+        ),
       })
       # typed reading for some
       if i % 2 == 0:

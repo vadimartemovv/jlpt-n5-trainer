@@ -11,8 +11,9 @@ export function Mock() {
         <div className="eyebrow">Mock exam</div>
         <h1>Timed N5-style sections</h1>
         <p style={{ color: 'var(--muted)' }}>
-          Mirrors the official three-block N5 structure (Vocabulary → Grammar & Reading → Listening) with scaled
-          lengths. Questions are original, modeled on public item types — not pasted from copyrighted past papers.
+          Mirrors the official three-block N5 structure (Vocabulary → Grammar & Reading → Listening). Times and
+          question counts are intentionally scaled down (~40 minutes total vs official ~90) for local practice.
+          Questions are original, modeled on public item types — not pasted from copyrighted past papers.
         </p>
 
         <div className="stats-row">
