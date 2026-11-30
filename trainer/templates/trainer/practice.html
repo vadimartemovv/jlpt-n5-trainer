@@ -1,0 +1,45 @@
+{% extends "trainer/base.html" %}
+{% block title %}Practice · JLPT N5 Trainer{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Practice</div>
+        <h1>Practice by topic</h1>
+        <p>Multiple-choice and typed answers with instant feedback. Progress is saved in this browser.</p>
+      </div>
+    </div>
+    <div class="filter-row">
+      {% for k in kinds %}
+      <a class="chip {% if kind == k %}active{% endif %}" href="{% url 'trainer:practice' %}?kind={{ k }}">{{ k|title }}</a>
+      {% endfor %}
+    </div>
+    <div class="topic-grid" id="practice-grid">
+      {% for t in topics %}
+      <a class="topic-link" href="{% url 'trainer:practice_session' t.id %}" data-topic-id="{{ t.id }}">
+        <div class="kind-pill">{{ t.kind }}</div>
+        <h3>{{ t.title }}</h3>
+        <div class="ja">{{ t.titleJa }}</div>
+        <p class="topic-meta">{{ t.question_count }} items · <span class="progress-label">not started</span></p>
+        <div class="progress-bar" style="margin-top: 0.65rem; display: none;"><span style="width: 0%"></span></div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+  document.querySelectorAll('#practice-grid [data-topic-id]').forEach((el) => {
+    const id = el.dataset.topicId;
+    const s = window.JLPTProgress.scoreFor(id);
+    if (!s.answered) return;
+    const pct = Math.round((s.correct / s.answered) * 100);
+    el.querySelector('.progress-label').textContent = pct + '% correct (' + s.answered + ' answered)';
+    const bar = el.querySelector('.progress-bar');
+    bar.style.display = 'block';
+    bar.firstElementChild.style.width = pct + '%';
+  });
+</script>
+{% endblock %}

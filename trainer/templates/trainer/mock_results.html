@@ -1,0 +1,62 @@
+{% extends "trainer/base.html" %}
+{% block title %}Mock results · JLPT N5 Trainer{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container" style="max-width: 720px;" id="results-root">
+    <div class="eyebrow">Mock summary</div>
+    <h1>Exam complete</h1>
+    <p id="no-results" style="color: var(--muted); display: none;">
+      No mock results yet. <a href="{% url 'trainer:mock' %}" style="color: var(--accent);">Start a mock</a>.
+    </p>
+    <div id="results-body" style="display: none;">
+      <div class="stats-row">
+        <div class="stat"><strong id="score-fraction">0/0</strong>Correct</div>
+        <div class="stat"><strong id="score-pct">0%</strong>Accuracy</div>
+      </div>
+      <p id="pass-hint" style="color: var(--muted);"></p>
+      <div id="section-scores" style="display: grid; gap: 0.65rem; margin: 1.25rem 0;"></div>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+        <a class="btn btn-warm" href="{% url 'trainer:mock_run' %}">Retake mock</a>
+        <a class="btn btn-secondary" href="{% url 'trainer:practice' %}">Practice weak areas</a>
+        <a class="btn btn-ghost" href="{% url 'trainer:home' %}">Home</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+(function () {
+  const params = new URLSearchParams(location.search);
+  let latest = null;
+  if (params.get('data')) {
+    try { latest = JSON.parse(decodeURIComponent(params.get('data'))); } catch (e) {}
+  }
+  if (!latest) {
+    const hist = window.JLPTProgress.mockHistory();
+    if (hist[0]) latest = hist[0];
+  }
+  if (!latest) {
+    document.getElementById('no-results').style.display = 'block';
+    return;
+  }
+  document.getElementById('results-body').style.display = 'block';
+  const pct = Math.round((latest.totalCorrect / latest.totalQuestions) * 100);
+  document.getElementById('score-fraction').textContent = latest.totalCorrect + '/' + latest.totalQuestions;
+  document.getElementById('score-pct').textContent = pct + '%';
+  document.getElementById('pass-hint').textContent =
+    pct >= 60 ? 'Solid study signal — keep polishing weak topics.' : 'Review theory for missed sections, then retry.';
+  const wrap = document.getElementById('section-scores');
+  (latest.sectionScores || []).forEach((s) => {
+    const sp = s.total ? Math.round((s.correct / s.total) * 100) : 0;
+    const el = document.createElement('div');
+    el.className = 'panel';
+    el.innerHTML = '<strong>' + s.title + '</strong>' +
+      '<div class="meta-row" style="margin: 0.4rem 0 0.5rem;"><span>' + s.correct + '/' + s.total +
+      '</span><span>' + sp + '%</span></div>' +
+      '<div class="progress-bar"><span style="width:' + sp + '%"></span></div>';
+    wrap.appendChild(el);
+  });
+})();
+</script>
+{% endblock %}

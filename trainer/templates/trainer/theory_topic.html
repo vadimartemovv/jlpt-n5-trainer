@@ -1,0 +1,46 @@
+{% extends "trainer/base.html" %}
+{% block title %}{{ topic.title }} · Theory{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container" style="max-width: 760px;">
+    <div class="eyebrow">{{ topic.kind }}</div>
+    <h1>{{ topic.title }}</h1>
+    <p style="color: var(--accent); font-size: 1.15rem;">{{ topic.titleJa }}</p>
+    <p style="color: var(--muted);">{{ topic.summary }}</p>
+
+    <div class="panel" style="margin: 1.25rem 0;">
+      {% for para in topic.explainer %}
+      <p>{{ para }}</p>
+      {% endfor %}
+    </div>
+
+    {% if topic.examples %}
+    <h2 style="font-size: 1.2rem;">Examples</h2>
+    <ul class="example-list">
+      {% for ex in topic.examples %}
+      <li class="panel">
+        <div class="ja">{{ ex.ja }}</div>
+        {% if ex.reading %}<div style="color: var(--muted); font-size: 0.9rem;">{{ ex.reading }}</div>{% endif %}
+        <div class="en">{{ ex.en }}</div>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+
+    {% if passages %}
+    <h2 style="font-size: 1.2rem;">Sample passages</h2>
+    {% for p in passages %}
+    <div class="panel" style="margin-bottom: 0.75rem;">
+      <strong>{{ p.title }} · {{ p.titleJa }}</strong>
+      <div class="passage" style="margin-top: 0.75rem; margin-bottom: 0;">{{ p.text }}</div>
+    </div>
+    {% endfor %}
+    {% endif %}
+
+    <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem;">
+      <a class="btn btn-primary" href="{% url 'trainer:practice_session' topic.id %}">Practice this topic ({{ question_count }})</a>
+      <a class="btn btn-ghost" href="{% url 'trainer:theory' %}">All topics</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

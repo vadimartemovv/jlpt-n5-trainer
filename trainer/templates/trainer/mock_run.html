@@ -1,0 +1,17 @@
+{% extends "trainer/base.html" %}
+{% load static %}
+{% block title %}Mock exam run · JLPT N5 Trainer{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    {{ sections_payload|json_script:"mock-sections-data" }}
+    <div id="mock-root"
+         data-results-url="{% url 'trainer:mock_results' %}"
+         data-abort-url="{% url 'trainer:mock' %}"
+         data-check-url="{% url 'trainer:check_answer' %}"></div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'trainer/js/mock.js' %}"></script>
+{% endblock %}

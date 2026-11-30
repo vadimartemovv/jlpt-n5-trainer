@@ -1,0 +1,26 @@
+{% extends "trainer/base.html" %}
+{% load static %}
+{% block title %}{{ topic.title }} · Practice{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">{{ topic.kind }}</div>
+        <h1>{{ topic.title }}</h1>
+        <p>{{ topic.titleJa }} · score so far <span id="live-score">0/0</span></p>
+      </div>
+      <a class="btn btn-ghost" href="{% url 'trainer:practice' %}">Exit</a>
+    </div>
+    {{ questions_payload|json_script:"questions-data" }}
+    <div id="session-root"
+         data-topic-id="{{ topic.id }}"
+         data-check-url="{% url 'trainer:check_answer' %}"
+         data-practice-url="{% url 'trainer:practice' %}"
+         data-theory-url="{% url 'trainer:theory_topic' topic.id %}"></div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'trainer/js/practice.js' %}"></script>
+{% endblock %}

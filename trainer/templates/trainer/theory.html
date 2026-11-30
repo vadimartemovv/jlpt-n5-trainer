@@ -1,0 +1,30 @@
+{% extends "trainer/base.html" %}
+{% block title %}Theory · JLPT N5 Trainer{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Theory</div>
+        <h1>Topic browser</h1>
+        <p>Short explainers with Japanese examples, then jump straight into practice for that topic.</p>
+      </div>
+    </div>
+    <div class="filter-row" role="tablist" aria-label="Topic kind">
+      {% for k in kinds %}
+      <a class="chip {% if kind == k %}active{% endif %}" href="{% url 'trainer:theory' %}?kind={{ k }}">{{ k|title }}</a>
+      {% endfor %}
+    </div>
+    <div class="topic-grid">
+      {% for t in topics %}
+      <a class="topic-link" href="{% url 'trainer:theory_topic' t.id %}">
+        <div class="kind-pill">{{ t.kind }}</div>
+        <h3>{{ t.title }}</h3>
+        <div class="ja">{{ t.titleJa }}</div>
+        <p>{{ t.summary }}</p>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

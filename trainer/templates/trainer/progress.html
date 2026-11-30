@@ -1,0 +1,84 @@
+{% extends "trainer/base.html" %}
+{% block title %}Progress · JLPT N5 Trainer{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Progress</div>
+        <h1>Local study record</h1>
+        <p>Stored in this browser via localStorage — nothing is uploaded.</p>
+      </div>
+      <button type="button" class="btn btn-ghost" id="reset-progress">Reset progress</button>
+    </div>
+    <div class="stats-row">
+      <div class="stat"><strong id="stat-topics">0</strong>Topics started</div>
+      <div class="stat"><strong id="stat-answers">0</strong>Answers</div>
+      <div class="stat"><strong id="stat-acc">0%</strong>Accuracy</div>
+    </div>
+    <h2 style="font-size: 1.2rem; margin-top: 1.5rem;">By topic</h2>
+    <div id="topic-progress" class="topic-grid" style="margin-top: 0.75rem;"></div>
+    <p id="no-topic-progress" style="color: var(--muted); display: none;">
+      No practice yet. <a href="{% url 'trainer:practice' %}" style="color: var(--accent);">Start practicing</a>.
+    </p>
+    <h2 style="font-size: 1.2rem; margin-top: 2rem;">Mock history</h2>
+    <div id="mock-history" style="display: grid; gap: 0.65rem; margin-top: 0.75rem;"></div>
+    <p id="no-mock" style="color: var(--muted); display: none;">No mock exams completed yet.</p>
+  </div>
+</section>
+{{ topics|json_script:"all-topics" }}
+{% endblock %}
+{% block scripts %}
+<script>
+(function () {
+  const topics = JSON.parse(document.getElementById('all-topics').textContent);
+  const map = window.JLPTProgress.read();
+  const started = topics.filter((t) => (map[t.id]?.answered || 0) > 0);
+  let answered = 0, correct = 0;
+  started.forEach((t) => {
+    const s = map[t.id];
+    answered += s.answered;
+    correct += s.correct;
+  });
+  document.getElementById('stat-topics').textContent = started.length;
+  document.getElementById('stat-answers').textContent = answered;
+  document.getElementById('stat-acc').textContent = answered ? Math.round((correct / answered) * 100) + '%' : '0%';
+  const grid = document.getElementById('topic-progress');
+  if (!started.length) {
+    document.getElementById('no-topic-progress').style.display = 'block';
+  } else {
+    started.forEach((t) => {
+      const s = map[t.id];
+      const pct = Math.round((s.correct / s.answered) * 100);
+      const a = document.createElement('a');
+      a.className = 'topic-link';
+      a.href = '/practice/' + t.id + '/';
+      a.innerHTML = '<div class="kind-pill">' + t.kind + '</div><h3>' + t.title + '</h3><p>' +
+        pct + '% · ' + s.correct + '/' + s.answered +
+        (s.lastScore != null ? ' · last session ' + s.lastScore + '%' : '') +
+        '</p><div class="progress-bar" style="margin-top:0.55rem;"><span style="width:' + pct + '%"></span></div>';
+      grid.appendChild(a);
+    });
+  }
+  const hist = window.JLPTProgress.mockHistory();
+  const mh = document.getElementById('mock-history');
+  if (!hist.length) {
+    document.getElementById('no-mock').style.display = 'block';
+  } else {
+    hist.forEach((m) => {
+      const el = document.createElement('div');
+      el.className = 'panel';
+      const when = new Date(m.at).toLocaleString('en-GB', { timeZone: 'Europe/Moscow' });
+      el.innerHTML = '<strong>' + m.totalCorrect + '/' + m.totalQuestions +
+        ' (' + Math.round((m.totalCorrect / m.totalQuestions) * 100) + '%)</strong>' +
+        '<div style="color:var(--muted);font-size:0.9rem;">' + when + ' Europe/Moscow</div>';
+      mh.appendChild(el);
+    });
+  }
+  document.getElementById('reset-progress').addEventListener('click', () => {
+    window.JLPTProgress.resetAll();
+    location.reload();
+  });
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "trainer/base.html" %}
+{% block title %}Mock exam · JLPT N5 Trainer{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container" style="max-width: 760px;">
+    <div class="eyebrow">Mock exam</div>
+    <h1>Timed N5-style sections</h1>
+    <p style="color: var(--muted);">
+      Mirrors the official three-block N5 structure (Vocabulary → Grammar &amp; Reading → Listening). Times and
+      question counts are intentionally scaled down (~{{ total_min }} minutes total vs official ~90) for local practice.
+      Questions are original, modeled on public item types — not pasted from copyrighted past papers.
+    </p>
+    <div class="stats-row">
+      <div class="stat"><strong>{{ sections|length }}</strong>Sections</div>
+      <div class="stat"><strong>{{ total_q }}</strong>Questions</div>
+      <div class="stat"><strong>~{{ total_min }}m</strong>Timed total</div>
+    </div>
+    <div style="display: grid; gap: 0.75rem; margin-bottom: 1.5rem;">
+      {% for s in sections %}
+      <div class="panel">
+        <div class="kind-pill">Section {{ forloop.counter }}</div>
+        <h2 style="font-size: 1.15rem;">
+          {{ s.title }} <span style="color: var(--accent); font-weight: 500;">{{ s.titleJa }}</span>
+        </h2>
+        <p style="color: var(--muted); margin-bottom: 0.35rem;">{{ s.description }}</p>
+        <div class="meta-row" style="margin: 0;">
+          <span>{{ s.questionIds|length }} questions</span>
+          <span>{{ s.minutes }} minutes</span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <a class="btn btn-warm" href="{% url 'trainer:mock_run' %}">Start mock exam</a>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "trainer/base.html" %}
+{% block title %}About · JLPT N5 Trainer{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container" style="max-width: 760px;">
+    <div class="eyebrow">About &amp; credits</div>
+    <h1>JLPT N5 Trainer</h1>
+    <p>
+      A free, offline-friendly browser trainer for JLPT N5. Content is original practice material inspired by the
+      public exam structure and commonly taught beginner syllabus topics — not a dump of copyrighted past papers.
+    </p>
+    <h2 style="font-size: 1.2rem; margin-top: 1.5rem;">Exam structure (official)</h2>
+    <ul style="color: var(--muted); padding-left: 1.2rem;">
+      <li>Language Knowledge (Vocabulary) — 20 minutes</li>
+      <li>Language Knowledge (Grammar) · Reading — 40 minutes</li>
+      <li>Listening — 30 minutes</li>
+    </ul>
+    <p style="color: var(--muted);">
+      Source:
+      <a href="https://www.jlpt.jp/e/guideline/testsections.html" style="color: var(--accent);" target="_blank" rel="noreferrer">JLPT official test sections</a>.
+      Scoring overview:
+      <a href="https://www.jlpt.jp/e/guideline/results.html" style="color: var(--accent);" target="_blank" rel="noreferrer">JLPT results guide</a>.
+    </p>
+    <h2 style="font-size: 1.2rem; margin-top: 1.5rem;">Syllabus notes</h2>
+    <p style="color: var(--muted);">
+      The Japan Foundation does not publish an official N5 vocabulary/kanji/grammar list. Topic coverage here
+      follows widely used community study ranges and standard textbook grammar for absolute beginners.
+      Treat level tags as study approximations.
+    </p>
+    <h2 style="font-size: 1.2rem; margin-top: 1.5rem;">This build</h2>
+    <div class="stats-row">
+      <div class="stat"><strong>{{ stats.topics }}</strong>Topics</div>
+      <div class="stat"><strong>{{ stats.questions }}</strong>Items</div>
+      <div class="stat"><strong>{{ stats.passages }}</strong>Passages</div>
+      <div class="stat"><strong>{{ stats.topics_by_kind.grammar }}</strong>Grammar</div>
+    </div>
+    <p style="color: var(--muted);">
+      Listening uses the browser Web Speech API (Japanese voices when installed). No paid APIs. Progress stays in localStorage.
+      Served by Django with bundled JSON content.
+    </p>
+  </div>
+</section>
+{% endblock %}
